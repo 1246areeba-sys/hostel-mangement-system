@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Hostel Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- ===== Sidebar Overlay (Mobile) ===== -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- ===== Sidebar ===== -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Sidebar Header -->
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="logo-text">Hostel HMS</div>
+            </div>
+
+            <!-- Sidebar User -->
+            <div class="sidebar-user" id="sidebarUser">
+                <div class="user-avatar" id="userAvatar">A</div>
+                <div class="user-info">
+                    <div class="user-name" id="userName">Admin</div>
+                    <div class="user-role" id="userRole">Administrator</div>
+                </div>
+            </div>
+
+            <!-- Sidebar Navigation -->
+            <nav class="sidebar-nav" id="sidebarNav">
+                <div class="nav-label">Main Menu</div>
+
+                <div class="nav-item">
+                    <a class="nav-link active" data-page="dashboard" href="#dashboard">
+                        <i class="fas fa-chart-pie"></i>
+                        <span class="nav-text">Dashboard</span>
+                    </a>
+                </div>
+
+                <div class="nav-label">Management</div>
+
+                <div class="nav-item">
+                    <a class="nav-link" data-page="students" href="#students">
+                        <i class="fas fa-user-graduate"></i>
+                        <span class="nav-text">Students</span>
+                    </a>
+                </div>
+
+                <div class="nav-item">
+                    <a class="nav-link" data-page="rooms" href="#rooms">
+                        <i class="fas fa-door-open"></i>
+                        <span class="nav-text">Rooms</span>
+                    </a>
+                </div>
+
+                <div class="nav-item">
+                    <a class="nav-link" data-page="fees" href="#fees">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span class="nav-text">Fees</span>
+                    </a>
+                </div>
+
+                <div class="nav-item">
+                    <a class="nav-link" data-page="leave" href="#leave">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span class="nav-text">Leave</span>
+                    </a>
+                </div>
+
+                <div class="nav-item">
+                    <a class="nav-link" data-page="attendance" href="#attendance">
+                        <i class="fas fa-clipboard-check"></i>
+                        <span class="nav-text">Attendance</span>
+                    </a>
+                </div>
+
+                <div class="nav-label">Services</div>
+
+                <div class="nav-item">
+                    <a class="nav-link" data-page="complaints" href="#complaints">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span class="nav-text">Complaints</span>
+                    </a>
+                </div>
+
+                <div class="nav-item">
+                    <a class="nav-link" data-page="visitors" href="#visitors">
+                        <i class="fas fa-user-friends"></i>
+                        <span class="nav-text">Visitors</span>
+                    </a>
+                </div>
+
+                <div class="nav-item">
+                    <a class="nav-link" data-page="staff" href="#staff">
+                        <i class="fas fa-users-cog"></i>
+                        <span class="nav-text">Staff</span>
+                    </a>
+                </div>
+
+                <div class="nav-item">
+                    <a class="nav-link" data-page="notices" href="#notices">
+                        <i class="fas fa-bullhorn"></i>
+                        <span class="nav-text">Notices</span>
+                    </a>
+                </div>
+
+                <div class="nav-label">Reports</div>
+
+                <div class="nav-item">
+                    <a class="nav-link" data-page="reports" href="#reports">
+                        <i class="fas fa-file-alt"></i>
+                        <span class="nav-text">Reports</span>
+                    </a>
+                </div>
+
+                <div class="nav-label">System</div>
+
+                <div class="nav-item">
+                    <a class="nav-link" data-page="settings" href="#settings">
+                        <i class="fas fa-cog"></i>
+                        <span class="nav-text">Settings</span>
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Sidebar Toggle -->
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+        </aside>
+
+        <!-- ===== Main Content ===== -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <div class="top-navbar-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h4 class="page-title" id="pageTitle">Dashboard</h4>
+                </div>
+                <div class="top-navbar-right">
+                    <!-- Search -->
+                    <button class="nav-action" id="globalSearchBtn" title="Search">
+                        <i class="fas fa-search"></i>
+                    </button>
+
+                    <!-- Theme Toggle -->
+                    <button class="nav-action" id="themeToggle" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+
+                    <!-- Notifications -->
+                    <button class="nav-action" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count" id="notificationCount">3</span>
+                    </button>
+
+                    <!-- Profile Dropdown -->
+                    <div class="profile-dropdown">
+                        <button class="profile-trigger" id="profileTrigger">
+                            <div class="avatar" id="profileAvatar" style="display:flex;align-items:center;justify-content:center;background:var(--primary-gradient);color:white;font-weight:600;">A</div>
+                            <div>
+                                <div class="profile-name" id="profileName">Admin</div>
+                                <div class="profile-role" id="profileRole">Administrator</div>
+                            </div>
+                            <i class="fas fa-chevron-down" style="font-size:0.75rem;color:var(--text-muted);margin-left:0.25rem;"></i>
+                        </button>
+                        <div class="dropdown-menu" id="profileMenu">
+                            <button class="dropdown-item" id="viewProfileBtn">
+                                <i class="fas fa-user"></i> My Profile
+                            </button>
+                            <button class="dropdown-item" id="editProfileBtn">
+                                <i class="fas fa-edit"></i> Edit Profile
+                            </button>
+                            <button class="dropdown-item" id="changePasswordBtn">
+                                <i class="fas fa-key"></i> Change Password
+                            </button>
+                            <div class="dropdown-divider"></div>
+                            <button class="dropdown-item" id="settingsBtn">
+                                <i class="fas fa-cog"></i> Settings
+                            </button>
+                            <div class="dropdown-divider"></div>
+                            <button class="dropdown-item" id="logoutBtn" style="color:var(--danger);">
+                                <i class="fas fa-sign-out-alt" style="color:var(--danger);"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ===== Page Content ===== -->
+            <div class="page-content" id="pageContent">
+
+                <!-- ================================================================ -->
+                <!-- DASHBOARD PAGE -->
+                <!-- ================================================================ -->
+                <div class="page-section active" id="page-dashboard">
+                    <!-- Stats Cards -->
+                    <div class="stats-grid" id="statsGrid">
+                        <div class="stat-card primary stagger-1 fade-in-up">
+                            <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+                            <div class="stat-value" id="statTotalStudents">0</div>
+                            <div class="stat-label">Total Students</div>
+                            <div class="stat-change up"><i class="fas fa-arrow-up"></i> <span id="studentChange">+5%</span></div>
+                        </div>
+                        <div class="stat-card success stagger-2 fade-in-up">
+                            <div class="stat-icon"><i class="fas fa-door-open"></i></div>
+                            <div class="stat-value" id="statAvailableRooms">0</div>
+                            <div class="stat-label">Available Rooms</div>
+                            <div class="stat-change up"><i class="fas fa-arrow-up"></i> <span id="roomChange">+12%</span></div>
+                        </div>
+                        <div class="stat-card warning stagger-3 fade-in-up">
+                            <div class="stat-icon"><i class="fas fa-bed"></i></div>
+                            <div class="stat-value" id="statOccupiedRooms">0</div>
+                            <div class="stat-label">Occupied Rooms</div>
+                            <div class="stat-change down"><i class="fas fa-arrow-down"></i> <span id="occupiedChange">-2%</span></div>
+                        </div>
+                        <div class="stat-card info stagger-4 fade-in-up">
+                            <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                            <div class="stat-value" id="statMonthlyIncome">$0</div>
+                            <div class="stat-label">Monthly Income</div>
+                            <div class="stat-change up"><i class="fas fa-arrow-up"></i> <span id="incomeChange">+18%</span></div>
+                        </div>
+                        <div class="stat-card danger stagger-5 fade-in-up">
+                            <div class="stat-icon"><i class="fas fa-exclamation-circle"></i></div>
+                            <div class="stat-value" id="statPendingFees">$0</div>
+                            <div class="stat-label">Pending Fees</div>
+                            <div class="stat-change down"><i class="fas fa-arrow-down"></i> <span id="pendingFeeChange">-8%</span></div>
+                        </div>
+                        <div class="stat-card stagger-6 fade-in-up" style="--stat-color: #F59E0B;">
+                            <div class="stat-icon" style="background:rgba(245,158,11,0.1);color:#F59E0B;"><i class="fas fa-calendar-check"></i></div>
+                            <div class="stat-value" id="statLeaveRequests">0</div>
+                            <div class="stat-label">Leave Requests</div>
+                            <div class="stat-change up"><i class="fas fa-arrow-up"></i> 3 pending</div>
+                        </div>
+                        <div class="stat-card stagger-7 fade-in-up" style="--stat-color: #EC4899;">
+                            <div class="stat-icon" style="background:rgba(236,72,153,0.1);color:#EC4899;"><i class="fas fa-exclamation-triangle"></i></div>
+                            <div class="stat-value" id="statComplaints">0</div>
+                            <div class="stat-label">Complaints</div>
+                            <div class="stat-change down"><i class="fas fa-arrow-down"></i> 2 unresolved</div>
+                        </div>
+                        <div class="stat-card stagger-8 fade-in-up" style="--stat-color: #14B8A6;">
+                            <div class="stat-icon" style="background:rgba(20,184,166,0.1);color:#14B8A6;"><i class="fas fa-user-clock"></i></div>
+                            <div class="stat-value" id="statVisitors">0</div>
+                            <div class="stat-label">Visitors Today</div>
+                            <div class="stat-change up"><i class="fas fa-arrow-up"></i> +2</div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Section -->
+                    <div class="charts-grid">
+                        <div class="card fade-in-up">
+                            <div class="card-header">
+                                <h3><i class="fas fa-chart-line" style="color:var(--primary);margin-right:0.5rem;"></i>Monthly Admissions</h3>
+                                <div>
+                                    <select class="form-select" style="width:auto;display:inline-block;padding:0.375rem 2rem 0.375rem 0.75rem;font-size:0.8rem;" id="admissionsYear">
+                                        <option value="2025">2025</option>
+                                        <option value="2026" selected>2026</option>
+                                        <option value="2027">2027</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <canvas id="admissionsChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card fade-in-up">
+                            <div class="card-header">
+                                <h3><i class="fas fa-chart-bar" style="color:var(--success);margin-right:0.5rem;"></i>Room Occupancy</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <canvas id="occupancyChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid-2" style="margin-bottom:1.5rem;">
+                        <div class="card fade-in-up">
+                            <div class="card-header">
+                                <h3><i class="fas fa-dollar-sign" style="color:var(--warning);margin-right:0.5rem;"></i>Monthly Fee Collection</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <canvas id="feeChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card fade-in-up">
+                            <div class="card-header">
+                                <h3><i class="fas fa-chart-doughnut" style="color:var(--info);margin-right:0.5rem;"></i>Student Statistics</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <canvas id="studentStatsChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Row -->
+                    <div class="row row-3" style="margin-bottom:0;">
+                        <!-- Recent Activities -->
+                        <div class="card fade-in-up">
+                            <div class="card-header">
+                                <h3><i class="fas fa-clock" style="color:var(--primary);margin-right:0.5rem;"></i>Recent Activities</h3>
+                                <button class="btn btn-sm btn-ghost">View All</button>
+                            </div>
+                            <div class="activity-feed" id="activityFeed">
+                                <!-- Activities populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions + Calendar -->
+                        <div class="card fade-in-up">
+                            <div class="card-header">
+                                <h3><i class="fas fa-bolt" style="color:var(--warning);margin-right:0.5rem;"></i>Quick Actions</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="quick-actions">
+                                    <a class="quick-action" onclick="navigateTo('students')">
+                                        <i class="fas fa-user-plus"></i>
+                                        <span>Add Student</span>
+                                    </a>
+                                    <a class="quick-action" onclick="navigateTo('rooms')">
+                                        <i class="fas fa-door-open"></i>
+                                        <span>Allot Room</span>
+                                    </a>
+                                    <a class="quick-action" onclick="navigateTo('fees')">
+                                        <i class="fas fa-money-bill"></i>
+                                        <span>Collect Fee</span>
+                                    </a>
+                                    <a class="quick-action" onclick="navigateTo('leave')">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <span>Leave Request</span>
+                                    </a>
+                                    <a class="quick-action" onclick="navigateTo('complaints')">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        <span>New Complaint</span>
+                                    </a>
+                                    <a class="quick-action" onclick="navigateTo('attendance')">
+                                        <i class="fas fa-clipboard-check"></i>
+                                        <span>Attendance</span>
+                                    </a>
+                                    <a class="quick-action" onclick="navigateTo('visitors')">
+                                        <i class="fas fa-user-friends"></i>
+                                        <span>Visitor Entry</span>
+                                    </a>
+                                    <a class="quick-action" onclick="navigateTo('notices')">
+                                        <i class="fas fa-bullhorn"></i>
+                                        <span>Post Notice</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Calendar & Clock -->
+                        <div class="card fade-in-up">
+                            <div class="card-header">
+                                <h3><i class="fas fa-calendar" style="color:var(--danger);margin-right:0.5rem;"></i>Calendar</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="clock-widget">
+                                    <div class="time" id="liveClock">00:00:00</div>
+                                    <div class="date" id="liveDate">Monday, January 1, 2026</div>
+                                </div>
+                                <div class="calendar-widget" id="calendarWidget">
+                                    <!-- Calendar populated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notifications Panel (Hidden by default, shown on bell click) -->
+                    <div class="card" id="notificationsPanel" style="display:none;margin-top:1rem;">
+                        <div class="card-header">
+                            <h3><i class="fas fa-bell" style="color:var(--warning);margin-right:0.5rem;"></i>Notifications</h3>
+                            <button class="btn btn-sm btn-ghost" id="markAllRead">Mark All Read</button>
+                        </div>
+                        <div class="notifications-panel" id="notificationsList">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================================ -->
+                <!-- STUDENTS PAGE -->
+                <!-- ================================================================ -->
+                <div class="page-section" id="page-students">
+                    <div class="section-title">
+                        <div>
+                            <h2><i class="fas fa-user-graduate" style="color:var(--primary);margin-right:0.5rem;"></i>Student Management</h2>
+                            <p style="margin-bottom:0;">Manage all hostel students</p>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <button class="btn btn-primary" onclick="openAddStudentModal()">
+                                <i class="fas fa-plus"></i> Add Student
+                            </button>
+                            <button class="btn btn-outline" onclick="exportStudents()">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="toolbar">
+                                <div class="toolbar-left">
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="studentSearch" placeholder="Search students..." oninput="filterStudents()">
+                                    </div>
+                                    <select class="form-select" style="width:auto;" id="studentGenderFilter" onchange="filterStudents()">
+                                        <option value="">All Genders</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                    </select>
+                                    <select class="form-select" style="width:auto;" id="studentStatusFilter" onchange="filterStudents()">
+                                        <option value="">All Status</option>
+                                        <option value="Active">Active</option>
+                                        <option value="Inactive">Inactive</option>
+                                    </select>
+                                </div>
+                                <div class="toolbar-right">
+                                    <span style="font-size:0.85rem;color:var(--text-muted);" id="studentCount">0 students</span>
+                                </div>
+                            </div>
+                            <div class="table-container">
+                                <table class="table" id="studentsTable">
+                                    <thead>
+                                        <tr>
+                                            <th onclick="sortStudents('id')">Student ID <i class="fas fa-sort"></i></th>
+                                            <th onclick="sortStudents('name')">Name <i class="fas fa-sort"></i></th>
+                                            <th onclick="sortStudents('gender')">Gender <i class="fas fa-sort"></i></th>
+                                            <th onclick="sortStudents('phone')">Phone <i class="fas fa-sort"></i></th>
+                                            <th onclick="sortStudents('room')">Room <i class="fas fa-sort"></i></th>
+                                            <th onclick="sortStudents('status')">Status <i class="fas fa-sort"></i></th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="studentsTableBody">
+                                        <!-- Rows populated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="pagination" id="studentsPagination">
+                                <!-- Pagination by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================================ -->
+                <!-- ROOMS PAGE -->
+                <!-- ================================================================ -->
+                <div class="page-section" id="page-rooms">
+                    <div class="section-title">
+                        <div>
+                            <h2><i class="fas fa-door-open" style="color:var(--success);margin-right:0.5rem;"></i>Room Management</h2>
+                            <p style="margin-bottom:0;">Manage hostel rooms and blocks</p>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <button class="btn btn-primary" onclick="openAddRoomModal()">
+                                <i class="fas fa-plus"></i> Add Room
+                            </button>
+                            <button class="btn btn-outline" onclick="exportRooms()">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="toolbar">
+                                <div class="toolbar-left">
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="roomSearch" placeholder="Search rooms..." oninput="filterRooms()">
+                                    </div>
+                                    <select class="form-select" style="width:auto;" id="roomBlockFilter" onchange="filterRooms()">
+                                        <option value="">All Blocks</option>
+                                        <option value="Block A">Block A</option>
+                                        <option value="Block B">Block B</option>
+                                        <option value="Block C">Block C</option>
+                                    </select>
+                                    <select class="form-select" style="width:auto;" id="roomCategoryFilter" onchange="filterRooms()">
+                                        <option value="">All Categories</option>
+                                        <option value="Single">Single</option>
+                                        <option value="Double">Double</option>
+                                        <option value="Triple">Triple</option>
+                                        <option value="Luxury">Luxury</option>
+                                    </select>
+                                    <select class="form-select" style="width:auto;" id="roomStatusFilter" onchange="filterRooms()">
+                                        <option value="">All Status</option>
+                                        <option value="Available">Available</option>
+                                        <option value="Occupied">Occupied</option>
+                                        <option value="Under Maintenance">Under Maintenance</option>
+                                    </select>
+                                </div>
+                                <div class="toolbar-right">
+                                    <span style="font-size:0.85rem;color:var(--text-muted);" id="roomCount">0 rooms</span>
+                                </div>
+                            </div>
+                            <div class="table-container">
+                                <table class="table" id="roomsTable">
+                                    <thead>
+                                        <tr>
+                                            <th onclick="sortRooms('number')">Room <i class="fas fa-sort"></i></th>
+                                            <th onclick="sortRooms('block')">Block <i class="fas fa-sort"></i></th>
+                                            <th onclick="sortRooms('floor')">Floor <i class="fas fa-sort"></i></th>
+                                            <th onclick="sortRooms('category')">Category <i class="fas fa-sort"></i></th>
+                                            <th onclick="sortRooms('capacity')">Capacity <i class="fas fa-sort"></i></th>
+                                            <th onclick="sortRooms('occupied')">Occupied <i class="fas fa-sort"></i></th>
+                                            <th onclick="sortRooms('rent')">Rent <i class="fas fa-sort"></i></th>
+                                            <th onclick="sortRooms('status')">Status <i class="fas fa-sort"></i></th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="roomsTableBody">
+                                        <!-- Rows populated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="pagination" id="roomsPagination"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================================ -->
+                <!-- FEES PAGE -->
+                <!-- ================================================================ -->
+                <div class="page-section" id="page-fees">
+                    <div class="section-title">
+                        <div>
+                            <h2><i class="fas fa-money-bill-wave" style="color:var(--warning);margin-right:0.5rem;"></i>Fee Management</h2>
+                            <p style="margin-bottom:0;">Manage fees, payments and invoices</p>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <button class="btn btn-primary" onclick="openAddFeeModal()">
+                                <i class="fas fa-plus"></i> Generate Fee
+                            </button>
+                            <button class="btn btn-outline" onclick="exportFees()">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Fee Summary Cards -->
+                    <div class="row row-4" style="margin-bottom:1.5rem;">
+                        <div class="stat-card success">
+                            <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                            <div class="stat-value" id="feeCollected">$0</div>
+                            <div class="stat-label">Total Collected</div>
+                        </div>
+                        <div class="stat-card danger">
+                            <div class="stat-icon"><i class="fas fa-exclamation-circle"></i></div>
+                            <div class="stat-value" id="feePending">$0</div>
+                            <div class="stat-label">Pending Fees</div>
+                        </div>
+                        <div class="stat-card info">
+                            <div class="stat-icon"><i class="fas fa-receipt"></i></div>
+                            <div class="stat-value" id="feeTransactions">0</div>
+                            <div class="stat-label">Transactions</div>
+                        </div>
+                        <div class="stat-card primary">
+                            <div class="stat-icon"><i class="fas fa-percentage"></i></div>
+                            <div class="stat-value" id="feeCollectionRate">0%</div>
+                            <div class="stat-label">Collection Rate</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="toolbar">
+                                <div class="toolbar-left">
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="feeSearch" placeholder="Search fees..." oninput="filterFees()">
+                                    </div>
+                                    <select class="form-select" style="width:auto;" id="feeStatusFilter" onchange="filterFees()">
+                                        <option value="">All Status</option>
+                                        <option value="Paid">Paid</option>
+                                        <option value="Pending">Pending</option>
+                                        <option value="Overdue">Overdue</option>
+                                    </select>
+                                </div>
+                                <div class="toolbar-right">
+                                    <span style="font-size:0.85rem;color:var(--text-muted);" id="feeCount">0 fees</span>
+                                </div>
+                            </div>
+                            <div class="table-container">
+                                <table class="table" id="feesTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Invoice #</th>
+                                            <th>Student</th>
+                                            <th>Amount</th>
+                                            <th>Month</th>
+                                            <th>Due Date</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="feesTableBody"></tbody>
+                                </table>
+                            </div>
+                            <div class="pagination" id="feesPagination"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================================ -->
+                <!-- LEAVE PAGE -->
+                <!-- ================================================================ -->
+                <div class="page-section" id="page-leave">
+                    <div class="section-title">
+                        <div>
+                            <h2><i class="fas fa-calendar-alt" style="color:var(--info);margin-right:0.5rem;"></i>Leave Management</h2>
+                            <p style="margin-bottom:0;">Manage student leave applications</p>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <button class="btn btn-primary" onclick="openAddLeaveModal()">
+                                <i class="fas fa-plus"></i> Apply Leave
+                            </button>
+                            <button class="btn btn-outline" onclick="exportLeaves()">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="toolbar">
+                                <div class="toolbar-left">
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="leaveSearch" placeholder="Search leave..." oninput="filterLeaves()">
+                                    </div>
+                                    <select class="form-select" style="width:auto;" id="leaveStatusFilter" onchange="filterLeaves()">
+                                        <option value="">All Status</option>
+                                        <option value="Pending">Pending</option>
+                                        <option value="Approved">Approved</option>
+                                        <option value="Rejected">Rejected</option>
+                                    </select>
+                                    <select class="form-select" style="width:auto;" id="leaveTypeFilter" onchange="filterLeaves()">
+                                        <option value="">All Types</option>
+                                        <option value="Home">Home</option>
+                                        <option value="Medical">Medical</option>
+                                        <option value="Emergency">Emergency</option>
+                                        <option value="Official">Official</option>
+                                    </select>
+                                </div>
+                                <div class="toolbar-right">
+                                    <span style="font-size:0.85rem;color:var(--text-muted);" id="leaveCount">0 leaves</span>
+                                </div>
+                            </div>
+                            <div class="table-container">
+                                <table class="table" id="leaveTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Student</th>
+                                            <th>Type</th>
+                                            <th>From</th>
+                                            <th>To</th>
+                                            <th>Days</th>
+                                            <th>Reason</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="leaveTableBody"></tbody>
+                                </table>
+                            </div>
+                            <div class="pagination" id="leavePagination"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================================ -->
+                <!-- ATTENDANCE PAGE -->
+                <!-- ================================================================ -->
+                <div class="page-section" id="page-attendance">
+                    <div class="section-title">
+                        <div>
+                            <h2><i class="fas fa-clipboard-check" style="color:var(--success);margin-right:0.5rem;"></i>Attendance Management</h2>
+                            <p style="margin-bottom:0;">Mark and manage daily attendance</p>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <button class="btn btn-primary" onclick="openMarkAttendanceModal()">
+                                <i class="fas fa-check"></i> Mark Attendance
+                            </button>
+                            <button class="btn btn-outline" onclick="exportAttendance()">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row row-3" style="margin-bottom:1.5rem;">
+                        <div class="stat-card success">
+                            <div class="stat-icon"><i class="fas fa-user-check"></i></div>
+                            <div class="stat-value" id="attPresent">0</div>
+                            <div class="stat-label">Present Today</div>
+                        </div>
+                        <div class="stat-card danger">
+                            <div class="stat-icon"><i class="fas fa-user-times"></i></div>
+                            <div class="stat-value" id="attAbsent">0</div>
+                            <div class="stat-label">Absent Today</div>
+                        </div>
+                        <div class="stat-card info">
+                            <div class="stat-icon"><i class="fas fa-percentage"></i></div>
+                            <div class="stat-value" id="attPercentage">0%</div>
+                            <div class="stat-label">Attendance Rate</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="toolbar">
+                                <div class="toolbar-left">
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="attendanceSearch" placeholder="Search attendance..." oninput="filterAttendance()">
+                                    </div>
+                                    <input type="date" class="form-control" style="width:auto;" id="attendanceDate" onchange="filterAttendance()">
+                                </div>
+                                <div class="toolbar-right">
+                                    <span style="font-size:0.85rem;color:var(--text-muted);" id="attendanceCount">0 records</span>
+                                </div>
+                            </div>
+                            <div class="table-container">
+                                <table class="table" id="attendanceTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Student</th>
+                                            <th>Date</th>
+                                            <th>Status</th>
+                                            <th>Remarks</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="attendanceTableBody"></tbody>
+                                </table>
+                            </div>
+                            <div class="pagination" id="attendancePagination"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================================ -->
+                <!-- COMPLAINTS PAGE -->
+                <!-- ================================================================ -->
+                <div class="page-section" id="page-complaints">
+                    <div class="section-title">
+                        <div>
+                            <h2><i class="fas fa-exclamation-triangle" style="color:var(--danger);margin-right:0.5rem;"></i>Complaint Management</h2>
+                            <p style="margin-bottom:0;">Manage student complaints and issues</p>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <button class="btn btn-primary" onclick="openAddComplaintModal()">
+                                <i class="fas fa-plus"></i> New Complaint
+                            </button>
+                            <button class="btn btn-outline" onclick="exportComplaints()">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="toolbar">
+                                <div class="toolbar-left">
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="complaintSearch" placeholder="Search complaints..." oninput="filterComplaints()">
+                                    </div>
+                                    <select class="form-select" style="width:auto;" id="complaintCategoryFilter" onchange="filterComplaints()">
+                                        <option value="">All Categories</option>
+                                        <option value="Electricity">Electricity</option>
+                                        <option value="Water">Water</option>
+                                        <option value="Internet">Internet</option>
+                                        <option value="Food">Food</option>
+                                        <option value="Cleaning">Cleaning</option>
+                                        <option value="Furniture">Furniture</option>
+                                        <option value="Security">Security</option>
+                                    </select>
+                                    <select class="form-select" style="width:auto;" id="complaintStatusFilter" onchange="filterComplaints()">
+                                        <option value="">All Status</option>
+                                        <option value="Pending">Pending</option>
+                                        <option value="In Progress">In Progress</option>
+                                        <option value="Resolved">Resolved</option>
+                                    </select>
+                                </div>
+                                <div class="toolbar-right">
+                                    <span style="font-size:0.85rem;color:var(--text-muted);" id="complaintCount">0 complaints</span>
+                                </div>
+                            </div>
+                            <div class="table-container">
+                                <table class="table" id="complaintsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Student</th>
+                                            <th>Category</th>
+                                            <th>Description</th>
+                                            <th>Date</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="complaintsTableBody"></tbody>
+                                </table>
+                            </div>
+                            <div class="pagination" id="complaintsPagination"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================================ -->
+                <!-- VISITORS PAGE -->
+                <!-- ================================================================ -->
+                <div class="page-section" id="page-visitors">
+                    <div class="section-title">
+                        <div>
+                            <h2><i class="fas fa-user-friends" style="color:var(--info);margin-right:0.5rem;"></i>Visitor Management</h2>
+                            <p style="margin-bottom:0;">Manage visitor entries and exits</p>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <button class="btn btn-primary" onclick="openAddVisitorModal()">
+                                <i class="fas fa-plus"></i> Visitor Entry
+                            </button>
+                            <button class="btn btn-outline" onclick="exportVisitors()">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="toolbar">
+                                <div class="toolbar-left">
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="visitorSearch" placeholder="Search visitors..." oninput="filterVisitors()">
+                                    </div>
+                                    <select class="form-select" style="width:auto;" id="visitorStatusFilter" onchange="filterVisitors()">
+                                        <option value="">All</option>
+                                        <option value="Checked In">Checked In</option>
+                                        <option value="Checked Out">Checked Out</option>
+                                    </select>
+                                </div>
+                                <div class="toolbar-right">
+                                    <span style="font-size:0.85rem;color:var(--text-muted);" id="visitorCount">0 visitors</span>
+                                </div>
+                            </div>
+                            <div class="table-container">
+                                <table class="table" id="visitorsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Phone</th>
+                                            <th>Student</th>
+                                            <th>Relation</th>
+                                            <th>Purpose</th>
+                                            <th>Check In</th>
+                                            <th>Check Out</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="visitorsTableBody"></tbody>
+                                </table>
+                            </div>
+                            <div class="pagination" id="visitorsPagination"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================================ -->
+                <!-- STAFF PAGE -->
+                <!-- ================================================================ -->
+                <div class="page-section" id="page-staff">
+                    <div class="section-title">
+                        <div>
+                            <h2><i class="fas fa-users-cog" style="color:var(--primary);margin-right:0.5rem;"></i>Staff Management</h2>
+                            <p style="margin-bottom:0;">Manage hostel staff members</p>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <button class="btn btn-primary" onclick="openAddStaffModal()">
+                                <i class="fas fa-plus"></i> Add Staff
+                            </button>
+                            <button class="btn btn-outline" onclick="exportStaff()">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="toolbar">
+                                <div class="toolbar-left">
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="staffSearch" placeholder="Search staff..." oninput="filterStaff()">
+                                    </div>
+                                    <select class="form-select" style="width:auto;" id="staffRoleFilter" onchange="filterStaff()">
+                                        <option value="">All Roles</option>
+                                        <option value="Warden">Warden</option>
+                                        <option value="Security Guard">Security Guard</option>
+                                        <option value="Cleaner">Cleaner</option>
+                                        <option value="Cook">Cook</option>
+                                        <option value="Electrician">Electrician</option>
+                                        <option value="Plumber">Plumber</option>
+                                    </select>
+                                </div>
+                                <div class="toolbar-right">
+                                    <span style="font-size:0.85rem;color:var(--text-muted);" id="staffCount">0 staff</span>
+                                </div>
+                            </div>
+                            <div class="table-container">
+                                <table class="table" id="staffTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Role</th>
+                                            <th>Phone</th>
+                                            <th>Email</th>
+                                            <th>Salary</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="staffTableBody"></tbody>
+                                </table>
+                            </div>
+                            <div class="pagination" id="staffPagination"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================================ -->
+                <!-- NOTICES PAGE -->
+                <!-- ================================================================ -->
+                <div class="page-section" id="page-notices">
+                    <div class="section-title">
+                        <div>
+                            <h2><i class="fas fa-bullhorn" style="color:var(--warning);margin-right:0.5rem;"></i>Notice Board</h2>
+                            <p style="margin-bottom:0;">Post and manage notices</p>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <button class="btn btn-primary" onclick="openAddNoticeModal()">
+                                <i class="fas fa-plus"></i> Post Notice
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row row-2" id="noticesGrid">
+                        <!-- Notices populated by JS -->
+                    </div>
+                </div>
+
+                <!-- ================================================================ -->
+                <!-- REPORTS PAGE -->
+                <!-- ================================================================ -->
+                <div class="page-section" id="page-reports">
+                    <div class="section-title">
+                        <div>
+                            <h2><i class="fas fa-file-alt" style="color:var(--info);margin-right:0.5rem;"></i>Reports</h2>
+                            <p style="margin-bottom:0;">Generate and export reports</p>
+                        </div>
+                    </div>
+
+                    <div class="row row-3" style="margin-bottom:1.5rem;">
+                        <div class="card card-hover" onclick="generateReport('students')" style="cursor:pointer;">
+                            <div class="card-body text-center">
+                                <i class="fas fa-user-graduate" style="font-size:2.5rem;color:var(--primary);margin-bottom:0.75rem;"></i>
+                                <h5>Student Report</h5>
+                                <p style="font-size:0.85rem;">View and export detailed student reports</p>
+                                <button class="btn btn-sm btn-primary"><i class="fas fa-file-pdf"></i> Generate</button>
+                            </div>
+                        </div>
+                        <div class="card card-hover" onclick="generateReport('rooms')" style="cursor:pointer;">
+                            <div class="card-body text-center">
+                                <i class="fas fa-door-open" style="font-size:2.5rem;color:var(--success);margin-bottom:0.75rem;"></i>
+                                <h5>Room Report</h5>
+                                <p style="font-size:0.85rem;">Room occupancy and status reports</p>
+                                <button class="btn btn-sm btn-success"><i class="fas fa-file-pdf"></i> Generate</button>
+                            </div>
+                        </div>
+                        <div class="card card-hover" onclick="generateReport('fees')" style="cursor:pointer;">
+                            <div class="card-body text-center">
+                                <i class="fas fa-money-bill-wave" style="font-size:2.5rem;color:var(--warning);margin-bottom:0.75rem;"></i>
+                                <h5>Fee Report</h5>
+                                <p style="font-size:0.85rem;">Collection and pending fee reports</p>
+                                <button class="btn btn-sm btn-warning"><i class="fas fa-file-pdf"></i> Generate</button>
+                            </div>
+                        </div>
+                        <div class="card card-hover" onclick="generateReport('attendance')" style="cursor:pointer;">
+                            <div class="card-body text-center">
+                                <i class="fas fa-clipboard-check" style="font-size:2.5rem;color:var(--info);margin-bottom:0.75rem;"></i>
+                                <h5>Attendance Report</h5>
+                                <p style="font-size:0.85rem;">Monthly attendance summaries</p>
+                                <button class="btn btn-sm btn-info"><i class="fas fa-file-pdf"></i> Generate</button>
+                            </div>
+                        </div>
+                        <div class="card card-hover" onclick="generateReport('leave')" style="cursor:pointer;">
+                            <div class="card-body text-center">
+                                <i class="fas fa-calendar-alt" style="font-size:2.5rem;color:var(--danger);margin-bottom:0.75rem;"></i>
+                                <h5>Leave Report</h5>
+                                <p style="font-size:0.85rem;">Leave application and approval reports</p>
+                                <button class="btn btn-sm btn-danger"><i class="fas fa-file-pdf"></i> Generate</button>
+                            </div>
+                        </div>
+                        <div class="card card-hover" onclick="generateReport('complaints')" style="cursor:pointer;">
+                            <div class="card-body text-center">
+                                <i class="fas fa-exclamation-triangle" style="font-size:2.5rem;color:#EC4899;margin-bottom:0.75rem;"></i>
+                                <h5>Complaint Report</h5>
+                                <p style="font-size:0.85rem;">Complaint resolution and status reports</p>
+                                <button class="btn btn-sm btn-secondary"><i class="fas fa-file-pdf"></i> Generate</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================================ -->
+                <!-- SETTINGS PAGE -->
+                <!-- ================================================================ -->
+                <div class="page-section" id="page-settings">
+                    <div class="section-title">
+                        <div>
+                            <h2><i class="fas fa-cog" style="color:var(--primary);margin-right:0.5rem;"></i>Settings</h2>
+                            <p style="margin-bottom:0;">System configuration and preferences</p>
+                        </div>
+                    </div>
+
+                    <div class="row row-2">
+                        <div>
+                            <!-- Settings Navigation -->
+                            <div class="settings-nav">
+                                <button class="settings-nav-item active" data-setting="general">
+                                    <i class="fas fa-sliders-h"></i> General
+                                </button>
+                                <button class="settings-nav-item" data-setting="hostel">
+                                    <i class="fas fa-building"></i> Hostel Info
+                                </button>
+                                <button class="settings-nav-item" data-setting="fees">
+                                    <i class="fas fa-dollar-sign"></i> Fee Structure
+                                </button>
+                                <button class="settings-nav-item" data-setting="backup">
+                                    <i class="fas fa-database"></i> Backup & Restore
+                                </button>
+                                <button class="settings-nav-item" data-setting="appearance">
+                                    <i class="fas fa-palette"></i> Appearance
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <!-- General Settings -->
+                            <div class="settings-section active" id="setting-general">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3><i class="fas fa-sliders-h" style="color:var(--primary);margin-right:0.5rem;"></i>General Settings</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="form-group">
+                                            <label class="form-label">System Name</label>
+                                            <input type="text" class="form-control" id="settingSystemName" value="Hostel Management System">
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label">Academic Year</label>
+                                                <input type="text" class="form-control" id="settingAcademicYear" value="2026-2027">
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">Semester</label>
+                                                <input type="text" class="form-control" id="settingSemester" value="Fall 2026">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Currency Symbol</label>
+                                            <input type="text" class="form-control" id="settingCurrency" value="$" style="width:100px;">
+                                        </div>
+                                        <button class="btn btn-primary" onclick="saveGeneralSettings()">
+                                            <i class="fas fa-save"></i> Save Settings
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Hostel Info -->
+                            <div class="settings-section" id="setting-hostel">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3><i class="fas fa-building" style="color:var(--success);margin-right:0.5rem;"></i>Hostel Information</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="form-group">
+                                            <label class="form-label">Hostel Name</label>
+                                            <input type="text" class="form-control" id="settingHostelName" value="City Hostel">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Address</label>
+                                            <textarea class="form-control" id="settingHostelAddress">123 Main Street, City Center</textarea>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label">Phone</label>
+                                                <input type="text" class="form-control" id="settingHostelPhone" value="+1-234-567-890">
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">Email</label>
+                                                <input type="email" class="form-control" id="settingHostelEmail" value="info@cityhostel.com">
+                                            </div>
+                                        </div>
+                                        <button class="btn btn-primary" onclick="saveHostelInfo()">
+                                            <i class="fas fa-save"></i> Save
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Fee Structure -->
+                            <div class="settings-section" id="setting-fees">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3><i class="fas fa-dollar-sign" style="color:var(--warning);margin-right:0.5rem;"></i>Fee Structure</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label">Single Room Rent</label>
+                                                <input type="number" class="form-control" id="settingSingleRent" value="500">
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">Double Room Rent</label>
+                                                <input type="number" class="form-control" id="settingDoubleRent" value="350">
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label">Triple Room Rent</label>
+                                                <input type="number" class="form-control" id="settingTripleRent" value="250">
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">Luxury Room Rent</label>
+                                                <input type="number" class="form-control" id="settingLuxuryRent" value="800">
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label">Mess Charges (Monthly)</label>
+                                                <input type="number" class="form-control" id="settingMessCharges" value="200">
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">Laundry Charges (Monthly)</label>
+                                                <input type="number" class="form-control" id="settingLaundryCharges" value="50">
+                                            </div>
+                                        </div>
+                                        <button class="btn btn-primary" onclick="saveFeeStructure()">
+                                            <i class="fas fa-save"></i> Save
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Backup & Restore -->
+                            <div class="settings-section" id="setting-backup">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3><i class="fas fa-database" style="color:var(--info);margin-right:0.5rem;"></i>Backup & Restore</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        <p style="margin-bottom:1.5rem;">Backup all data to a JSON file or restore from a previous backup.</p>
+                                        <div class="d-flex gap-3" style="flex-wrap:wrap;">
+                                            <button class="btn btn-primary" onclick="backupData()">
+                                                <i class="fas fa-download"></i> Backup Data
+                                            </button>
+                                            <button class="btn btn-success" onclick="document.getElementById('restoreInput').click()">
+                                                <i class="fas fa-upload"></i> Restore Data
+                                            </button>
+                                            <button class="btn btn-danger" onclick="clearAllData()">
+                                                <i class="fas fa-trash"></i> Clear All Data
+                                            </button>
+                                        </div>
+                                        <input type="file" id="restoreInput" accept=".json" style="display:none;" onchange="restoreData(event)">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Appearance -->
+                            <div class="settings-section" id="setting-appearance">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3><i class="fas fa-palette" style="color:var(--secondary);margin-right:0.5rem;"></i>Appearance</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="theme-toggle mb-4">
+                                            <i class="fas fa-sun" style="color:var(--warning);"></i>
+                                            <div class="theme-switch" id="settingsThemeSwitch" onclick="toggleTheme()">
+                                                <!-- Toggle circle -->
+                                            </div>
+                                            <i class="fas fa-moon" style="color:var(--primary);"></i>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Sidebar Collapsed</label>
+                                            <div class="form-check">
+                                                <input type="checkbox" id="settingSidebarCollapsed">
+                                                <label>Collapse sidebar by default</label>
+                                            </div>
+                                        </div>
+                                        <button class="btn btn-primary" onclick="saveAppearanceSettings()">
+                                            <i class="fas fa-save"></i> Save
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- end page-content -->
+        </main>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- MODALS -->
+    <!-- ================================================================ -->
+
+    <!-- Add/Edit Student Modal -->
+    <div class="modal-overlay" id="studentModal">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h3 id="studentModalTitle"><i class="fas fa-user-graduate" style="color:var(--primary);margin-right:0.5rem;"></i>Add Student</h3>
+                <button class="modal-close" onclick="closeModal('studentModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="studentForm">
+                    <input type="hidden" id="studentFormId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Student Name *</label>
+                            <input type="text" class="form-control" id="sName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Father's Name *</label>
+                            <input type="text" class="form-control" id="sFather" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">CNIC</label>
+                            <input type="text" class="form-control" id="sCnic">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Date of Birth</label>
+                            <input type="date" class="form-control" id="sDob">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Gender</label>
+                            <select class="form-select" id="sGender">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Blood Group</label>
+                            <select class="form-select" id="sBlood">
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Phone</label>
+                            <input type="text" class="form-control" id="sPhone">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="sEmail">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Address</label>
+                        <textarea class="form-control" id="sAddress"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Course</label>
+                            <input type="text" class="form-control" id="sCourse" placeholder="e.g. BSCS">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Department</label>
+                            <input type="text" class="form-control" id="sDepartment" placeholder="e.g. Computer Science">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Semester</label>
+                            <input type="text" class="form-control" id="sSemester" placeholder="e.g. 3rd">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">College/University</label>
+                            <input type="text" class="form-control" id="sCollege">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Emergency Contact</label>
+                            <input type="text" class="form-control" id="sEmergency">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Room Number</label>
+                            <select class="form-select" id="sRoom">
+                                <option value="">Not Allotted</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Admission Date</label>
+                            <input type="date" class="form-control" id="sAdmissionDate">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" id="sStatus">
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeModal('studentModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveStudent()">
+                    <i class="fas fa-save"></i> Save Student
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Room Modal -->
+    <div class="modal-overlay" id="roomModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="roomModalTitle"><i class="fas fa-door-open" style="color:var(--success);margin-right:0.5rem;"></i>Add Room</h3>
+                <button class="modal-close" onclick="closeModal('roomModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="roomForm">
+                    <input type="hidden" id="roomFormId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Block *</label>
+                            <select class="form-select" id="rBlock" required>
+                                <option value="Block A">Block A</option>
+                                <option value="Block B">Block B</option>
+                                <option value="Block C">Block C</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Floor *</label>
+                            <select class="form-select" id="rFloor" required>
+                                <option value="Ground">Ground</option>
+                                <option value="1st">1st</option>
+                                <option value="2nd">2nd</option>
+                                <option value="3rd">3rd</option>
+                                <option value="4th">4th</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Room Number *</label>
+                            <input type="text" class="form-control" id="rNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Category *</label>
+                            <select class="form-select" id="rCategory" required>
+                                <option value="Single">Single</option>
+                                <option value="Double">Double</option>
+                                <option value="Triple">Triple</option>
+                                <option value="Luxury">Luxury</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Capacity *</label>
+                            <input type="number" class="form-control" id="rCapacity" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Rent ($) *</label>
+                            <input type="number" class="form-control" id="rRent" min="0" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Furniture Details</label>
+                        <textarea class="form-control" id="rFurniture" placeholder="List furniture items in the room"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select class="form-select" id="rStatus">
+                            <option value="Available">Available</option>
+                            <option value="Occupied">Occupied</option>
+                            <option value="Under Maintenance">Under Maintenance</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeModal('roomModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveRoom()">
+                    <i class="fas fa-save"></i> Save Room
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Fee Modal -->
+    <div class="modal-overlay" id="feeModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-money-bill-wave" style="color:var(--warning);margin-right:0.5rem;"></i>Generate Fee</h3>
+                <button class="modal-close" onclick="closeModal('feeModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="feeForm">
+                    <div class="form-group">
+                        <label class="form-label">Student *</label>
+                        <select class="form-select" id="fStudent" required></select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Month *</label>
+                            <select class="form-select" id="fMonth" required>
+                                <option value="January">January</option>
+                                <option value="February">February</option>
+                                <option value="March">March</option>
+                                <option value="April">April</option>
+                                <option value="May">May</option>
+                                <option value="June">June</option>
+                                <option value="July">July</option>
+                                <option value="August">August</option>
+                                <option value="September">September</option>
+                                <option value="October">October</option>
+                                <option value="November">November</option>
+                                <option value="December">December</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Year</label>
+                            <select class="form-select" id="fYear">
+                                <option value="2025">2025</option>
+                                <option value="2026" selected>2026</option>
+                                <option value="2027">2027</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Room Rent</label>
+                            <input type="number" class="form-control" id="fRoomRent" value="500">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Mess Charges</label>
+                            <input type="number" class="form-control" id="fMessCharges" value="200">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Electricity</label>
+                            <input type="number" class="form-control" id="fElectricity" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Laundry</label>
+                            <input type="number" class="form-control" id="fLaundry" value="50">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Fine</label>
+                            <input type="number" class="form-control" id="fFine" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Discount</label>
+                            <input type="number" class="form-control" id="fDiscount" value="0">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Payment Method</label>
+                        <select class="form-select" id="fPaymentMethod">
+                            <option value="Cash">Cash</option>
+                            <option value="Bank">Bank</option>
+                            <option value="Online">Online</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select class="form-select" id="fStatus">
+                            <option value="Paid">Paid</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Overdue">Overdue</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeModal('feeModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveFee()">
+                    <i class="fas fa-save"></i> Generate Fee
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Leave Modal -->
+    <div class="modal-overlay" id="leaveModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-calendar-alt" style="color:var(--info);margin-right:0.5rem;"></i>Apply Leave</h3>
+                <button class="modal-close" onclick="closeModal('leaveModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="leaveForm">
+                    <input type="hidden" id="leaveFormId">
+                    <div class="form-group">
+                        <label class="form-label">Student *</label>
+                        <select class="form-select" id="lStudent" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Leave Type *</label>
+                        <select class="form-select" id="lType" required>
+                            <option value="Home">Home</option>
+                            <option value="Medical">Medical</option>
+                            <option value="Emergency">Emergency</option>
+                            <option value="Official">Official</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">From Date *</label>
+                            <input type="date" class="form-control" id="lFrom" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">To Date *</label>
+                            <input type="date" class="form-control" id="lTo" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Reason *</label>
+                        <textarea class="form-control" id="lReason" required placeholder="Explain reason for leave"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Emergency Contact</label>
+                        <input type="text" class="form-control" id="lEmergencyContact" placeholder="Emergency contact number">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select class="form-select" id="lStatus">
+                            <option value="Pending">Pending</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeModal('leaveModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveLeave()">
+                    <i class="fas fa-save"></i> Apply Leave
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Complaint Modal -->
+    <div class="modal-overlay" id="complaintModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle" style="color:var(--danger);margin-right:0.5rem;"></i>Submit Complaint</h3>
+                <button class="modal-close" onclick="closeModal('complaintModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="complaintForm">
+                    <input type="hidden" id="complaintFormId">
+                    <div class="form-group">
+                        <label class="form-label">Student *</label>
+                        <select class="form-select" id="cStudent" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Category *</label>
+                        <select class="form-select" id="cCategory" required>
+                            <option value="Electricity">Electricity</option>
+                            <option value="Water">Water</option>
+                            <option value="Internet">Internet</option>
+                            <option value="Food">Food</option>
+                            <option value="Cleaning">Cleaning</option>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Security">Security</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description *</label>
+                        <textarea class="form-control" id="cDescription" required placeholder="Describe your complaint in detail"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select class="form-select" id="cStatus">
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeModal('complaintModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveComplaint()">
+                    <i class="fas fa-save"></i> Submit Complaint
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Modal -->
+    <div class="modal-overlay" id="attendanceModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-clipboard-check" style="color:var(--success);margin-right:0.5rem;"></i>Mark Attendance</h3>
+                <button class="modal-close" onclick="closeModal('attendanceModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Date *</label>
+                    <input type="date" class="form-control" id="attDate" required>
+                </div>
+                <div class="table-container" style="max-height:300px;overflow-y:auto;">
+                    <table class="table" id="attendanceMarkTable">
+                        <thead>
+                            <tr><th>Student</th><th>Room</th><th>Status</th><th>Remarks</th></tr>
+                        </thead>
+                        <tbody id="attendanceMarkBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeModal('attendanceModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveAttendance()">
+                    <i class="fas fa-save"></i> Save Attendance
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Visitor Modal -->
+    <div class="modal-overlay" id="visitorModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-friends" style="color:var(--info);margin-right:0.5rem;"></i>Visitor Entry</h3>
+                <button class="modal-close" onclick="closeModal('visitorModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="visitorForm">
+                    <input type="hidden" id="visitorFormId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Visitor Name *</label>
+                            <input type="text" class="form-control" id="vName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone *</label>
+                            <input type="text" class="form-control" id="vPhone" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">CNIC</label>
+                            <input type="text" class="form-control" id="vCnic">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Relation</label>
+                            <input type="text" class="form-control" id="vRelation" placeholder="e.g. Father, Brother">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Student to Visit *</label>
+                        <select class="form-select" id="vStudent" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Purpose *</label>
+                        <input type="text" class="form-control" id="vPurpose" required placeholder="Purpose of visit">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeModal('visitorModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveVisitor()">
+                    <i class="fas fa-save"></i> Save Entry
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Staff Modal -->
+    <div class="modal-overlay" id="staffModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="staffModalTitle"><i class="fas fa-users-cog" style="color:var(--primary);margin-right:0.5rem;"></i>Add Staff</h3>
+                <button class="modal-close" onclick="closeModal('staffModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="staffForm">
+                    <input type="hidden" id="staffFormId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Name *</label>
+                            <input type="text" class="form-control" id="stName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Role *</label>
+                            <select class="form-select" id="stRole" required>
+                                <option value="Warden">Warden</option>
+                                <option value="Security Guard">Security Guard</option>
+                                <option value="Cleaner">Cleaner</option>
+                                <option value="Cook">Cook</option>
+                                <option value="Electrician">Electrician</option>
+                                <option value="Plumber">Plumber</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Phone</label>
+                            <input type="text" class="form-control" id="stPhone">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="stEmail">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Salary</label>
+                            <input type="number" class="form-control" id="stSalary" value="500">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" id="stStatus">
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Address</label>
+                        <textarea class="form-control" id="stAddress"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeModal('staffModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveStaff()">
+                    <i class="fas fa-save"></i> Save Staff
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notice Modal -->
+    <div class="modal-overlay" id="noticeModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-bullhorn" style="color:var(--warning);margin-right:0.5rem;"></i>Post Notice</h3>
+                <button class="modal-close" onclick="closeModal('noticeModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="noticeForm">
+                    <input type="hidden" id="noticeFormId">
+                    <div class="form-group">
+                        <label class="form-label">Title *</label>
+                        <input type="text" class="form-control" id="nTitle" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Category</label>
+                            <select class="form-select" id="nCategory">
+                                <option value="General">General</option>
+                                <option value="Holiday">Holiday</option>
+                                <option value="Emergency">Emergency</option>
+                                <option value="Fee">Fee</option>
+                                <option value="Exam">Exam</option>
+                                <option value="Maintenance">Maintenance</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Priority</label>
+                            <select class="form-select" id="nPriority">
+                                <option value="Normal">Normal</option>
+                                <option value="High">High</option>
+                                <option value="Urgent">Urgent</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description *</label>
+                        <textarea class="form-control" id="nDescription" required rows="4"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeModal('noticeModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveNotice()">
+                    <i class="fas fa-save"></i> Post Notice
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Global Search Modal -->
+    <div class="modal-overlay" id="globalSearchModal">
+        <div class="modal modal-lg">
+            <div class="modal-body" style="padding:1rem;">
+                <div class="search-box" style="min-width:100%;">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalSearchInput" placeholder="Search students, rooms, fees, complaints..." oninput="handleGlobalSearch(this.value)" autofocus style="height:3rem;font-size:1rem;">
+                </div>
+                <div id="globalSearchResults" style="margin-top:1rem;max-height:400px;overflow-y:auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- SCRIPTS -->
+    <!-- ================================================================ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/students.js"></script>
+    <script src="js/rooms.js"></script>
+    <script src="js/fees.js"></script>
+    <script src="js/leave.js"></script>
+    <script src="js/complaints.js"></script>
+    <script src="js/attendance.js"></script>
+    <script src="js/visitors.js"></script>
+    <script src="js/reports.js"></script>
+    <script>
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            const user = JSON.parse(localStorage.getItem('hms_user'));
+            if (!user || !user.loggedIn) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Initialize the app
+            initApp(user);
+            initDashboard();
+            loadAllData();
+        });
+    </script>
+</body>
+</html>

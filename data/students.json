@@ -1,0 +1,40 @@
+[
+  {
+    "id": "STU0001",
+    "name": "Ali Khan",
+    "father": "Mohammad Khan",
+    "cnic": "12345-6789012-3",
+    "gender": "Male",
+    "phone": "+1-234-567-8901",
+    "email": "ali.khan@email.com",
+    "blood": "A+",
+    "course": "BSCS",
+    "department": "Computer Science",
+    "semester": "3rd",
+    "college": "City University",
+    "room": "101",
+    "status": "Active",
+    "emergency": "+1-234-567-8999",
+    "address": "123 Main St",
+    "admissionDate": "2025-09-01"
+  },
+  {
+    "id": "STU0002",
+    "name": "Sarah Ahmed",
+    "father": "Ahmed Ali",
+    "cnic": "12345-6789012-4",
+    "gender": "Female",
+    "phone": "+1-234-567-8902",
+    "email": "sarah.ahmed@email.com",
+    "blood": "B+",
+    "course": "BSIT",
+    "department": "IT",
+    "semester": "5th",
+    "college": "City University",
+    "room": "201",
+    "status": "Active",
+    "emergency": "+1-234-567-8998",
+    "address": "456 Oak St",
+    "admissionDate": "2025-09-15"
+  }
+]

@@ -1,0 +1,46 @@
+[
+    {
+        "id": "RM001",
+        "number": "101",
+        "block": "Block A",
+        "floor": "Ground",
+        "category": "Single",
+        "capacity": 1,
+        "rent": 500,
+        "status": "Occupied",
+        "furniture": "Single bed, Desk, Chair, Wardrobe, Fan"
+    },
+    {
+        "id": "RM002",
+        "number": "102",
+        "block": "Block A",
+        "floor": "Ground",
+        "category": "Double",
+        "capacity": 2,
+        "rent": 350,
+        "status": "Occupied",
+        "furniture": "2 Beds, 2 Desks, 2 Chairs, Wardrobe, Fan"
+    },
+    {
+        "id": "RM003",
+        "number": "201",
+        "block": "Block B",
+        "floor": "1st",
+        "category": "Luxury",
+        "capacity": 1,
+        "rent": 800,
+        "status": "Occupied",
+        "furniture": "King bed, AC, Sofa, TV, Fridge, Wardrobe"
+    },
+    {
+        "id": "RM004",
+        "number": "301",
+        "block": "Block C",
+        "floor": "2nd",
+        "category": "Single",
+        "capacity": 1,
+        "rent": 500,
+        "status": "Available",
+        "furniture": "Single bed, Desk, Chair, Wardrobe, Fan"
+    }
+]
